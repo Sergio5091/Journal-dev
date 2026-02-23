@@ -4,6 +4,7 @@ const cors = require('cors');
 const connectDB = require('./config/db');
 // Importer les routes
 const entriesRoutes = require('./routes/entries');
+const planRoutes = require('./routes/plan');
 
 const app = express();
 
@@ -11,6 +12,8 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 app.use('/entries', entriesRoutes);
+app.use('/plans', planRoutes);
+
 
 // Connexion à MongoDB
 connectDB();

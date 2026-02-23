@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const Entry = require('../models/Entry');
+const validateEntry = require('../middleware/validator.js').validateEntry;
 // GET /entries - Récupérer toutes les entrées
 
 router.get('/', async (req, res) => {
@@ -27,7 +28,7 @@ router.get('/:id', async (req, res) => {
 
 // POST /entries - Créer une nouvelle entrée 
 
-router.post('/', async (req, res) => {
+router.post('/', validateEntry, async (req, res) => {
     try {
         const { type, title, content } = req.body;
 
@@ -48,7 +49,7 @@ router.post('/', async (req, res) => {
 
 // DELETE /entries/:id - Supprimer une entrée par ID
 
-router.deleter('/:id', async(req, res) => {
+router.delete('/:id', async(req, res) => {
     try {
         const entry = await Entry.findByIdAndDelete(req.params.id);
         if(!entry) {
@@ -59,5 +60,4 @@ router.deleter('/:id', async(req, res) => {
         res.status(500).json({ message: error.message });
     }
 })
-
 module.exports = router;

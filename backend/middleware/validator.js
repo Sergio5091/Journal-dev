@@ -20,3 +20,4 @@ const validateEntry = (req, res, next) => {
     }
     next(); // Si toutes les validations passent, continuer vers la route suivante
 }
+exports.validateEntry = validateEntry;
