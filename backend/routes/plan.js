@@ -18,7 +18,7 @@ router.post('/generate', async (req, res) => {
 
         }
         // Générer le planning avec Gemini
-        const planDate = generateWeeklyPlan(entries);
+        const planDate = await generateWeeklyPlan(entries);
         console.log("Voici le résultat de generateWeeklyPlan:", planDate);
         if (!planDate) {
             return res.status(500).json({ message: 'Erreur lors de la génération du planning.' });
@@ -35,7 +35,7 @@ router.post('/generate', async (req, res) => {
         res.status(201).json(weeklyPlan);
     } catch (error) {
         console.error('Erreur lors de la génération du planning:', error);
-        res.status(500).json({ message: 'Erreur interne du serveur.' });
+        res.status(error.status || 500).json({ message: error.message || 'Erreur interne du serveur.' });
     }
 })
 

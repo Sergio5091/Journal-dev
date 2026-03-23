@@ -20,7 +20,7 @@ router.get('/:id', async (req, res) => {
         if (!entry) {
             return res.status(404).json({ message: 'Entry not found' });
         }
-        res.jsons(entry);
+        res.json(entry);
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
